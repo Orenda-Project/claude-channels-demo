@@ -92,6 +92,42 @@ each becomes a distinct session in the UI.
 4. Send messages to a *different* session — the pane switches, and unread
    sessions get a small dot in the sidebar until you view them.
 
+## One-command spawn via herdr
+
+If you use [herdr](https://herdr.dev) as your terminal multiplexer, the
+`scripts/spawn.ts` helper creates a workspace, starts the hub, and launches
+one Claude session per workstream — all in one command.
+
+```bash
+bun run spawn one two three
+```
+
+Layout produced:
+
+```
++------+-------+
+|      | one   |
+| hub  +-------+
+|      | two   |
+|      +-------+
+|      | three |
++------+-------+
+```
+
+The script:
+
+1. Requires the herdr server to be running (`herdr status`).
+2. Creates a workspace labeled `claude-channels`.
+3. Starts `bun ./hub.ts` in the root pane (skipped if the socket already
+   exists).
+4. For each workstream, splits a new pane with `CHANNEL_WORKSTREAM=<name>` set
+   on its shell, then runs `claude --dangerously-load-development-channels
+   server:webhook` inside it.
+
+You still have to accept the dev-channels + MCP-server consent dialogs in each
+pane the first time. Once accepted, the sidebar at
+<http://127.0.0.1:8788> shows one entry per session, grouped by workstream.
+
 ## Configuring workstreams
 
 `.mcp.json` in this project passes `--workstream=demo`. To group sessions from

@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "bun ./server.ts"
+    "hub": "bun ./hub.ts",
+    "spawn": "bun ./scripts/spawn.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
