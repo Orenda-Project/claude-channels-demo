@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "webhook": {
+      "command": "bun",
+      "args": ["./proxy.ts", "--workstream=demo"]
+    }
+  }
+}
